@@ -15,8 +15,8 @@ set -euo pipefail
 ERRORS=0
 WARNINGS=0
 
-error() { echo "  ERROR: $1"; ((ERRORS++)); }
-warn()  { echo "  WARN:  $1"; ((WARNINGS++)); }
+error() { echo "  ERROR: $1"; ERRORS=$((ERRORS + 1)); }
+warn()  { echo "  WARN:  $1"; WARNINGS=$((WARNINGS + 1)); }
 ok()    { echo "  OK:    $1"; }
 
 echo "=== brain-levelup-engine asset validation ==="

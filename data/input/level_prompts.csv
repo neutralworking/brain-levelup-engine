@@ -11,3 +11,15 @@ id,challenge_type,prompt_text,difficulty,category,status,created_at,notes
 10,memory_test,"Watch 6 symbols appear for 2 seconds each then recall them in order",hard,memory,pending,2026-04-09,Symbol sequence recall
 11,perception_game,"How many times does the letter F appear in this sentence: Finished files are the result of years of scientific study",medium,visual,pending,2026-04-09,Classic F-counting trick
 12,reaction_test,"Find the number 8 hidden among a grid of letter B characters",easy,visual,pending,2026-04-09,Visual similarity challenge
+13,pattern_recognition,"What comes next: 3 6 11 18 27 ?",medium,sequence,pending,2026-04-09,n-squared plus 2 pattern
+14,logic_challenge,"A bat and ball cost $1.10 total. The bat costs $1 more than the ball. How much does the ball cost?",medium,logic,pending,2026-04-09,Classic cognitive reflection test
+15,perception_game,"How many squares are on a standard chess board? Hint: it is not 64",hard,visual,pending,2026-04-09,Nested squares counting
+16,reaction_test,"Spot the emoji that is facing the wrong direction in a 10x10 grid",easy,visual,pending,2026-04-09,Emoji mirror challenge
+17,pattern_recognition,"Decode: 1-26 alphabet cipher. What does 8-5-12-12-15 spell?",easy,sequence,pending,2026-04-09,Simple number-to-letter
+18,memory_test,"3 cups shuffle. The ball starts under cup 2. Track it through 5 swaps",medium,memory,pending,2026-04-09,Shell game challenge
+19,logic_challenge,"I have cities but no houses. I have mountains but no trees. I have water but no fish. What am I?",easy,logic,pending,2026-04-09,Classic riddle - a map
+20,perception_game,"This image has 7 hidden objects. Find them all in 10 seconds",hard,visual,pending,2026-04-09,Hidden object speed run
+21,reaction_test,"The color word says BLUE but is printed in red. What COLOR do you see? Answer in 2 seconds",easy,visual,pending,2026-04-09,Stroop effect challenge
+22,pattern_recognition,"Fill the blank: 16 09 04 01 00 01 04 09 __",medium,sequence,pending,2026-04-09,Squared distance from 4
+23,logic_challenge,"Two fathers and two sons go fishing. They each catch one fish. They bring home exactly 3 fish. How?",medium,logic,pending,2026-04-09,Grandfather-father-son puzzle
+24,memory_test,"A 4x4 grid of numbers flashes for 4 seconds. What number was in the center?",hard,memory,pending,2026-04-09,Grid memory recall

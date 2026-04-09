@@ -1,0 +1,40 @@
+version: '3.8'
+
+# brain-levelup-engine — Docker Compose for n8n
+#
+# Usage:
+#   docker compose up -d
+#   docker compose logs -f n8n
+#   docker compose down
+#
+# n8n UI: http://localhost:5678
+
+services:
+  n8n:
+    image: n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      - N8N_HOST=${N8N_HOST:-localhost}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=${N8N_PROTOCOL:-http}
+      - WEBHOOK_URL=${N8N_WEBHOOK_URL:-http://localhost:5678}
+      - GENERIC_TIMEZONE=UTC
+      # Mount the repo so n8n can access scripts and assets
+      - NODE_FUNCTION_ALLOW_EXTERNAL=
+    volumes:
+      - n8n_data:/home/node/.n8n
+      # Mount repo root so Execute Command nodes can access scripts/assets
+      - .:/home/node/brain-levelup-engine:ro
+      # Mount output dirs as read-write
+      - ./data/output:/home/node/brain-levelup-engine/data/output
+      - ./data/logs:/home/node/brain-levelup-engine/data/logs
+      - ./assets/audio:/home/node/brain-levelup-engine/assets/audio
+      - ./assets/captions:/home/node/brain-levelup-engine/assets/captions
+    # n8n runs as node user (uid 1000) — ensure file permissions match
+    user: "1000:1000"
+
+volumes:
+  n8n_data:
+    driver: local
