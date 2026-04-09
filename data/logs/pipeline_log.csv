@@ -1,0 +1,15 @@
+id,challenge_id,stage,status,error_message,started_at,completed_at
+1,1,load_challenge,success,,2026-04-09T10:00:00Z,2026-04-09T10:00:01Z
+2,1,generate_hook,success,,2026-04-09T10:00:01Z,2026-04-09T10:00:04Z
+3,1,generate_script,success,,2026-04-09T10:00:04Z,2026-04-09T10:00:08Z
+4,1,safety_filter,success,,2026-04-09T10:00:08Z,2026-04-09T10:00:11Z
+5,1,generate_metadata,success,,2026-04-09T10:00:11Z,2026-04-09T10:00:14Z
+6,1,generate_visual_brief,success,,2026-04-09T10:00:14Z,2026-04-09T10:00:17Z
+7,1,generate_voiceover,success,,2026-04-09T10:00:17Z,2026-04-09T10:00:25Z
+8,1,prepare_assets,success,,2026-04-09T10:00:25Z,2026-04-09T10:00:26Z
+9,1,render_video,success,,2026-04-09T10:00:26Z,2026-04-09T10:00:39Z
+10,1,save_metadata,success,,2026-04-09T10:00:39Z,2026-04-09T10:00:40Z
+11,3,load_challenge,success,,2026-04-09T11:00:00Z,2026-04-09T11:00:01Z
+12,3,generate_hook,success,,2026-04-09T11:00:01Z,2026-04-09T11:00:04Z
+13,3,generate_script,success,,2026-04-09T11:00:04Z,2026-04-09T11:00:08Z
+14,3,safety_filter,needs_review,"Borderline phrasing: 'This breaks 90% of people' could imply cognitive testing",2026-04-09T11:00:08Z,2026-04-09T11:00:11Z

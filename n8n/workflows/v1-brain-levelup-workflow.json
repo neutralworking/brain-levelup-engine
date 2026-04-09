@@ -1,0 +1,404 @@
+{
+  "name": "v1-brain-levelup-workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "start-node",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "sheetId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "range": "",
+        "options": {
+          "filters": {
+            "filter": [
+              {
+                "column": "status",
+                "value": "pending"
+              }
+            ]
+          },
+          "returnFirstMatch": true
+        }
+      },
+      "id": "load-challenge",
+      "name": "1. Load Challenge Seed",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [460, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PLACEHOLDER_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      },
+      "notes": "Reads the first row with status=pending from the content queue. Replace sheetId and range with your actual Google Sheets values. If using Baserow, replace this node with an HTTP Request node."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.LLM_API_URL }}/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $env.LLM_MODEL || 'claude-sonnet-4-6', messages: [{ role: 'user', content: 'You are a hook writer for a short-form video channel that posts cryptic level up style challenges.\\n\\nChallenge type: ' + $json.challenge_type + '\\nChallenge description: ' + $json.prompt_text + '\\nDifficulty: ' + $json.difficulty + '\\n\\nGenerate a scroll-stopping hook. Respond in JSON only: { hook_text, angle, curiosity_element, scroll_stop_factor }' }], max_tokens: 500 }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "generate-hook",
+      "name": "2. Generate Hook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [680, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_LLM_API_CREDENTIAL_ID",
+          "name": "LLM API Key"
+        }
+      },
+      "notes": "Calls LLM API with hook_generator prompt. Uses prompts/hook_generator.txt logic inline. TODO: Consider loading prompt from file for easier editing."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.LLM_API_URL }}/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $env.LLM_MODEL || 'claude-sonnet-4-6', messages: [{ role: 'user', content: 'You are a scriptwriter for faceless short-form challenge videos.\\n\\nHook: ' + $json.choices[0].message.content + '\\nChallenge type: ' + $('1. Load Challenge Seed').item.json.challenge_type + '\\nChallenge description: ' + $('1. Load Challenge Seed').item.json.prompt_text + '\\nDifficulty: ' + $('1. Load Challenge Seed').item.json.difficulty + '\\n\\nWrite a complete video script. Structure: Hook, Challenge, Countdown Cue, Reveal, CTA. Total 25-60 words. Respond in JSON only: { hook, challenge, countdown_cue, reveal, cta, full_script, estimated_duration_seconds, word_count }' }], max_tokens: 800 }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "generate-script",
+      "name": "3. Generate Challenge Script",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [900, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_LLM_API_CREDENTIAL_ID",
+          "name": "LLM API Key"
+        }
+      },
+      "notes": "Calls LLM API with challenge_script prompt. Uses prompts/challenge_script.txt logic inline."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.LLM_API_URL }}/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $env.LLM_MODEL || 'claude-sonnet-4-6', messages: [{ role: 'user', content: 'You are a content safety reviewer for a challenge/puzzle channel. This is an ENTERTAINMENT channel, NOT health or science.\\n\\nFull script: ' + $json.choices[0].message.content + '\\n\\nCheck for: medical claims, IQ claims, pseudo-science, banned phrases (train your brain, boost intelligence, etc). Be conservative.\\n\\nRespond in JSON only: { is_safe, verdict, concerns, suggestion, banned_phrases_found }' }], max_tokens: 500 }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "safety-filter",
+      "name": "4. Safety Filter",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1120, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_LLM_API_CREDENTIAL_ID",
+          "name": "LLM API Key"
+        }
+      },
+      "notes": "Runs safety_filter prompt. If is_safe=false or verdict!=safe, routes to needs_review via the IF node."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ JSON.parse($json.choices[0].message.content).is_safe }}",
+              "value2": true
+            }
+          ],
+          "string": [
+            {
+              "value1": "={{ JSON.parse($json.choices[0].message.content).verdict }}",
+              "value2": "safe"
+            }
+          ]
+        }
+      },
+      "id": "safety-gate",
+      "name": "5. Safety Gate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1340, 300],
+      "notes": "Routes to metadata generation if safe, or to needs_review handler if unsafe. Both conditions must be true to proceed."
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "sheetId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "range": "",
+        "columns": "status=needs_review"
+      },
+      "id": "mark-needs-review",
+      "name": "Flag for Review",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [1560, 500],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PLACEHOLDER_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      },
+      "notes": "Updates content queue status to needs_review when safety filter fails. Connected to the FALSE output of the Safety Gate."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.LLM_API_URL }}/chat/completions",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $env.LLM_MODEL || 'claude-sonnet-4-6', messages: [{ role: 'user', content: 'Generate platform-ready metadata for YouTube Shorts and TikTok from this challenge script:\\n\\n' + $('3. Generate Challenge Script').item.json.choices[0].message.content + '\\n\\nRespond in JSON: { youtube_title, youtube_description, tiktok_caption, tags, category: \"Entertainment\" }' }], max_tokens: 500 }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "generate-metadata",
+      "name": "6. Generate Metadata",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1560, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "PLACEHOLDER_LLM_API_CREDENTIAL_ID",
+          "name": "LLM API Key"
+        }
+      },
+      "notes": "Generates YouTube/TikTok metadata. Connected to the TRUE output of the Safety Gate."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.TTS_API_URL || 'http://localhost:8880/v1/audio/speech' }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: $env.TTS_ENGINE || 'kokoro', input: JSON.parse($('3. Generate Challenge Script').item.json.choices[0].message.content).full_script, voice: $env.TTS_VOICE || 'af_heart' }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "generate-voiceover",
+      "name": "7. Generate Voiceover",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1780, 300],
+      "notes": "Calls local TTS API. TODO: Exact request format depends on TTS engine version. The response is saved as a binary file. Adjust content-type handling if your TTS returns a different format."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare render assets: save audio, generate SRT, build render command\nconst challengeId = $('1. Load Challenge Seed').item.json.id;\nconst scriptData = JSON.parse($('3. Generate Challenge Script').item.json.choices[0].message.content);\nconst fullScript = scriptData.full_script;\nconst words = fullScript.split(' ');\nconst duration = scriptData.estimated_duration_seconds || 18;\n\n// Generate simple SRT timing (approximate: evenly distribute words)\nconst wordsPerSecond = words.length / duration;\nconst chunkSize = Math.ceil(wordsPerSecond * 2); // ~2 second chunks\nlet srtContent = '';\nlet srtIndex = 1;\nlet currentTime = 0;\n\nfor (let i = 0; i < words.length; i += chunkSize) {\n  const chunk = words.slice(i, i + chunkSize).join(' ');\n  const startTime = currentTime;\n  const endTime = Math.min(currentTime + 2, duration);\n  \n  const formatTime = (t) => {\n    const h = Math.floor(t / 3600).toString().padStart(2, '0');\n    const m = Math.floor((t % 3600) / 60).toString().padStart(2, '0');\n    const s = Math.floor(t % 60).toString().padStart(2, '0');\n    const ms = Math.floor((t % 1) * 1000).toString().padStart(3, '0');\n    return `${h}:${m}:${s},${ms}`;\n  };\n  \n  srtContent += `${srtIndex}\\n${formatTime(startTime)} --> ${formatTime(endTime)}\\n${chunk}\\n\\n`;\n  srtIndex++;\n  currentTime = endTime;\n}\n\nconst paddedId = String(challengeId).padStart(3, '0');\n\nreturn {\n  json: {\n    challenge_id: challengeId,\n    background_path: 'assets/backgrounds/default.png',\n    audio_path: `assets/audio/${paddedId}_voiceover.wav`,\n    subtitles_path: `assets/captions/${paddedId}.srt`,\n    output_path: `data/output/${paddedId}_challenge.mp4`,\n    title_text: scriptData.hook || '',\n    srt_content: srtContent\n  }\n};"
+      },
+      "id": "prepare-assets",
+      "name": "8. Prepare Render Assets",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2000, 300],
+      "notes": "Generates SRT subtitle file content and builds file paths for the render script. TODO: SRT timing is approximate (evenly distributed). For better sync, use audio analysis or manual adjustment."
+    },
+    {
+      "parameters": {
+        "command": "={{ './scripts/render-short.sh --background ' + $json.background_path + ' --audio ' + $json.audio_path + ' --subtitles ' + $json.subtitles_path + ' --output ' + $json.output_path + ($json.title_text ? ' --title \"' + $json.title_text + '\"' : '') }}"
+      },
+      "id": "render-video",
+      "name": "9. Render Video",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [2220, 300],
+      "notes": "Calls render-short.sh to assemble the final MP4. Requires FFmpeg installed on the server. Working directory must be the repo root."
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "sheetId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "range": "",
+        "columns": "status=ready_for_review"
+      },
+      "id": "save-output",
+      "name": "10. Save Output & Mark Ready",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [2440, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "PLACEHOLDER_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets OAuth2"
+        }
+      },
+      "notes": "Updates content queue row to ready_for_review. TODO: Also append to data/output/generated_videos.csv and data/logs/pipeline_log.csv via a Code node or separate step."
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "1. Load Challenge Seed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Load Challenge Seed": {
+      "main": [
+        [
+          {
+            "node": "2. Generate Hook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Generate Hook": {
+      "main": [
+        [
+          {
+            "node": "3. Generate Challenge Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Generate Challenge Script": {
+      "main": [
+        [
+          {
+            "node": "4. Safety Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4. Safety Filter": {
+      "main": [
+        [
+          {
+            "node": "5. Safety Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5. Safety Gate": {
+      "main": [
+        [
+          {
+            "node": "6. Generate Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag for Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. Generate Metadata": {
+      "main": [
+        [
+          {
+            "node": "7. Generate Voiceover",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7. Generate Voiceover": {
+      "main": [
+        [
+          {
+            "node": "8. Prepare Render Assets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8. Prepare Render Assets": {
+      "main": [
+        [
+          {
+            "node": "9. Render Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9. Render Video": {
+      "main": [
+        [
+          {
+            "node": "10. Save Output & Mark Ready",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "brain-levelup",
+      "id": "1"
+    },
+    {
+      "name": "v1",
+      "id": "2"
+    }
+  ],
+  "triggerCount": 0,
+  "updatedAt": "2026-04-09T00:00:00.000Z",
+  "versionId": "1"
+}

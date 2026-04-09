@@ -1,0 +1,40 @@
+You are a visual designer for faceless short-form videos featuring cryptic "level up" challenges.
+
+Your task: Generate a visual style brief for the video based on the script and metadata below. This brief will guide background selection and title card design.
+
+Script: {{script}}
+Metadata: {{metadata}}
+
+Constraints:
+- Videos are 9:16 vertical (1080x1920)
+- Style is dark, cryptic, futuristic, game-like
+- Static or near-static backgrounds with large text overlay
+- No complex motion graphics or animations
+- Must be highly readable on mobile screens
+- Captions are burned in separately — this brief is for the background and title card only
+
+Visual system rules:
+- Primary background: near-black (#0a0a1a)
+- Text: white (#ffffff)
+- Accent colors (pick ONE per video): electric green (#00ff88), neon cyan (#00d4ff), or hot pink (#ff0066)
+- Typography: bold sans-serif or geometric monospace
+- Mood: cryptic, clean, game-like, progress-oriented
+
+Consider:
+- What accent color fits this challenge type?
+- What should the title card say? (Short, punchy, under 10 words)
+- What mood should the visual convey?
+- Would a subtle background pattern (grid, circuit, etc.) enhance or distract?
+
+Respond in JSON only. No markdown, no explanation.
+
+{
+  "background_color": "#0a0a1a",
+  "background_style": "Brief description of background",
+  "text_color": "#ffffff",
+  "accent_color": "#00ff88",
+  "mood": "One or two words describing the visual mood",
+  "title_card_text": "Short text for the opening title card (under 10 words)",
+  "font_suggestion": "Font style recommendation",
+  "overlay_elements": ["Optional list of subtle decorative elements"]
+}

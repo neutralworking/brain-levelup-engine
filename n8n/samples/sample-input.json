@@ -1,0 +1,12 @@
+{
+  "challenge_row": {
+    "id": 1,
+    "challenge_type": "pattern_recognition",
+    "prompt_text": "Find the next number: 2, 6, 18, 54, ?",
+    "difficulty": "easy",
+    "category": "sequence",
+    "status": "pending",
+    "created_at": "2026-04-09",
+    "notes": "Multiply by 3 pattern — clean, satisfying reveal"
+  }
+}
