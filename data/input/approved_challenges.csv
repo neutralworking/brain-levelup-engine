@@ -1,0 +1,7 @@
+id,challenge_type,hook,challenge_text,answer,difficulty,countdown_seconds,approved_at
+1,pattern_recognition,"Only 4% of people spot the pattern in under 3 seconds.","Find the next number: 2, 6, 18, 54, ?","162 — each number is multiplied by 3",easy,5,2026-04-09
+2,reaction_test,"Most people fail this on the first try.","Spot the one circle that is slightly different in color among 24 identical circles.","Row 3 column 5 — the shade is 10% lighter",medium,5,2026-04-09
+3,logic_challenge,"This breaks 90% of people.","If all Bloops are Razzles and all Razzles are Lazzles — are all Bloops definitely Lazzles?","Yes — if A is inside B and B is inside C then A is inside C",easy,5,2026-04-09
+4,pattern_recognition,"Level 4. Nobody gets this first try.","Complete the sequence: 1, 1, 2, 3, 5, 8, 13, ?","21 — each number is the sum of the two before it (Fibonacci)",easy,5,2026-04-09
+5,perception_game,"How many Fs can you count? Most people miss at least 2.","Count every letter F in this sentence: Finished files are the result of years of scientific study","6 — most people miss the Fs in 'of' because the brain skips small words",medium,10,2026-04-09
+6,reaction_test,"Can you find it in under 2 seconds?","Find the number 8 hidden in this grid of letter Bs.","Row 7 column 4 — the 8 looks almost identical to B",easy,5,2026-04-09

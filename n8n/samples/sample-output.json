@@ -1,0 +1,61 @@
+{
+  "challenge_id": "001",
+  "original_prompt": "Find the next number: 2, 6, 18, 54, ?",
+  "hook": {
+    "hook_text": "Only 4% of people spot the pattern in under 3 seconds.",
+    "angle": "Speed-based exclusivity challenge",
+    "curiosity_element": "The implied rarity of success",
+    "scroll_stop_factor": "Competitive urgency"
+  },
+  "script": {
+    "hook": "Only 4% of people spot the pattern in under 3 seconds.",
+    "challenge": "Look at this sequence: 2, 6, 18, 54. What comes next?",
+    "countdown_cue": "You have 5 seconds. Go.",
+    "reveal": "The answer is 162. Each number is multiplied by 3.",
+    "cta": "Drop your time in the comments. Follow for Level 2.",
+    "full_script": "Only 4% of people spot the pattern in under 3 seconds. Look at this sequence: 2, 6, 18, 54. What comes next? You have 5 seconds. Go. The answer is 162. Each number is multiplied by 3. Drop your time in the comments. Follow for Level 2.",
+    "estimated_duration_seconds": 18,
+    "word_count": 48
+  },
+  "safety_check": {
+    "is_safe": true,
+    "verdict": "safe",
+    "concerns": "None. Content is framed as a pattern challenge with no health or intelligence claims.",
+    "suggestion": "",
+    "banned_phrases_found": []
+  },
+  "metadata": {
+    "youtube_title": "Can you spot the pattern? Level 1 🧩 #shorts",
+    "youtube_description": "Most people miss this pattern. Can you crack the sequence in under 5 seconds? #puzzle #challenge #pattern",
+    "tiktok_caption": "Level 1: spot the pattern in 5 seconds 🧩 #puzzle #challenge #levelup",
+    "tags": ["puzzle", "challenge", "pattern recognition", "level up", "sequence", "number pattern"],
+    "category": "Entertainment"
+  },
+  "visual_brief": {
+    "background_color": "#0a0a1a",
+    "background_style": "dark gradient with subtle grid pattern",
+    "text_color": "#ffffff",
+    "accent_color": "#00ff88",
+    "mood": "cryptic, game-like",
+    "title_card_text": "Level 1: Spot the Pattern",
+    "font_suggestion": "Bold geometric sans-serif (Montserrat Bold)",
+    "overlay_elements": ["level indicator"]
+  },
+  "comment_seed": {
+    "pinned_comment": "Drop your time below. Level 2 drops tomorrow.",
+    "comment_seeds": [
+      "Got it in 2 seconds",
+      "Wait is it 162 or 148?",
+      "This one actually got me"
+    ],
+    "engagement_hook": "Comment your answer before the reveal"
+  },
+  "render": {
+    "background_path": "assets/backgrounds/default.png",
+    "audio_path": "assets/audio/001_voiceover.wav",
+    "subtitles_path": "assets/captions/001.srt",
+    "output_path": "data/output/001_pattern_multiply_by_3.mp4"
+  },
+  "status": "ready_for_review",
+  "generated_at": "2026-04-09T10:00:39Z"
+}

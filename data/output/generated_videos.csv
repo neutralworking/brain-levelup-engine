@@ -1,0 +1,4 @@
+id,challenge_id,title,output_path,duration_seconds,status,generated_at,published_at,platform_url
+1,1,"Can you spot the pattern? Level 1 #shorts",data/output/001_pattern_multiply_by_3.mp4,18,published,2026-04-09T10:00:00Z,2026-04-09T14:00:00Z,https://youtube.com/shorts/example1
+2,3,"This logic puzzle breaks 90% of people #shorts",data/output/002_bloops_razzles_logic.mp4,16,published,2026-04-09T11:00:00Z,2026-04-09T15:00:00Z,https://youtube.com/shorts/example2
+3,5,"How many Fs can you count? #shorts",data/output/003_count_the_fs.mp4,22,ready_for_review,2026-04-09T12:00:00Z,,

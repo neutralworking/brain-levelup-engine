@@ -1,0 +1,13 @@
+id,challenge_type,prompt_text,difficulty,category,status,created_at,notes
+1,pattern_recognition,"Find the next number: 2, 6, 18, 54, ?",easy,sequence,pending,2026-04-09,Multiply by 3 pattern
+2,reaction_test,"Spot the one shape that is different among 20 identical shapes",medium,visual,pending,2026-04-09,Odd-one-out format
+3,memory_test,"Remember the order of 5 colors flashed for 3 seconds",medium,memory,pending,2026-04-09,Color sequence recall
+4,logic_challenge,"If all Bloops are Razzles and all Razzles are Lazzles then are all Bloops Lazzles?",easy,logic,pending,2026-04-09,Syllogism puzzle
+5,pattern_recognition,"What comes next: Monday Tuesday Wednesday Thursday ?",easy,sequence,pending,2026-04-09,Intentionally easy warmup level
+6,perception_game,"Count the number of triangles in this overlapping figure",hard,visual,pending,2026-04-09,Hidden shapes challenge
+7,reaction_test,"Find the reversed letter in a grid of 100 letters",medium,visual,pending,2026-04-09,Speed scan challenge
+8,logic_challenge,"You have 3 doors. Behind one is a prize. You pick door 1. The host opens door 3 (empty). Do you switch?",hard,logic,pending,2026-04-09,Monty Hall simplified
+9,pattern_recognition,"Complete: 1 1 2 3 5 8 13 ?",easy,sequence,pending,2026-04-09,Fibonacci pattern
+10,memory_test,"Watch 6 symbols appear for 2 seconds each then recall them in order",hard,memory,pending,2026-04-09,Symbol sequence recall
+11,perception_game,"How many times does the letter F appear in this sentence: Finished files are the result of years of scientific study",medium,visual,pending,2026-04-09,Classic F-counting trick
+12,reaction_test,"Find the number 8 hidden among a grid of letter B characters",easy,visual,pending,2026-04-09,Visual similarity challenge
